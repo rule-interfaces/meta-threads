@@ -95,7 +95,7 @@ extension Meta.Threads.API.Test.Unit {
 }
 
 extension Meta.Threads.API.Test.Integration {
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `the root built over the served fake answers each call as the implementation does`() async throws {
         let threads = Meta.Threads.API(sending: Meta.Threads.API.served(.holding(profile: .invented(1), posts: [.invented(1)])))
         let token = try bearer("t")
@@ -116,7 +116,7 @@ extension Meta.Threads.API.Test.Integration {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `a call sent through the answer equals the implementation called directly`() async throws {
         let threads = Meta.Threads.API.holding(profile: .invented(1), posts: [.invented(1)])
         let posts = Interface.Path<Meta.Threads.API, Meta.Threads.API>.root.appending(Meta.Threads.API.Structure.posts.self)

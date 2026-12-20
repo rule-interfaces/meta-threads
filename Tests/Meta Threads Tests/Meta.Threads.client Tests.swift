@@ -21,7 +21,7 @@
     }
 
     extension Meta.Threads.Credential.Test.Integration {
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `the Threads client sends each call to graph.threads.com`() async throws {
             let asked = Mutex<[HTTP.Router.Request]>([])
             let fake = Meta.Threads.API.served(.holding(profile: .invented(1)))
