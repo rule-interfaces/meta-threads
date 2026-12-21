@@ -23,6 +23,7 @@
     extension Meta.Threads.Credential.Test.Integration {
         @Test(.timeLimit(.minutes(1)))
         func `the Threads client sends each call to graph.threads.com`() async throws {
+            // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
             let asked = Mutex<[HTTP.Router.Request]>([])
             let fake = Meta.Threads.API.served(.holding(profile: .invented(1)))
             let network = HTTP.Client.answered { request in
