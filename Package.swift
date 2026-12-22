@@ -70,7 +70,6 @@ let package = Package(
                 .target(name: "Meta Threads"),
                 .product(name: "HTTP", package: "http", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
-                .product(name: "HTTP Client Interface", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["HTTPClient"])),
             ]
         ),
@@ -87,7 +86,6 @@ let package = Package(
                 .target(name: "Meta Threads HTTP Client"),
                 .target(name: "Meta Threads Test Support"),
                 .product(name: "Interface", package: "interface"),
-                .product(name: "Interface Test Support", package: "interface"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
