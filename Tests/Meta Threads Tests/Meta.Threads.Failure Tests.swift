@@ -58,6 +58,26 @@ extension Meta.Threads.Failure.Test.Unit {
     }
 
     @Test
+    func `a transport error reads as unreachable and an unread response as unreadable`() {
+        #expect(Meta.Threads.Failure.unreachable(HTTP.Router.Error.mismatch) == .unreachable)
+        #expect(Meta.Threads.Failure.unreadable(.malformed) == .unreadable)
+    }
+
+    @Test
+    func `an error code prints as the number Meta writes`() {
+        #expect("\(Meta.Threads.Error.Code(190))" == "190")
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func `a read that finds nothing gives nil and every other failure stays`() async throws {
+        #expect(try await Meta.Threads.Failure.found { () throws(Meta.Threads.Failure) in "post" } == "post")
+        #expect(try await Meta.Threads.Failure.found { () throws(Meta.Threads.Failure) -> String in throw .missing } == nil)
+        await #expect(throws: Meta.Threads.Failure.unreachable) {
+            try await Meta.Threads.Failure.found { () throws(Meta.Threads.Failure) -> String in throw .unreachable }
+        }
+    }
+
+    @Test
     func `the fields of a read are its names joined by commas, and an unknown name reads as none`() {
         #expect(Meta.Threads.Fields<Field>([.id, .name]).description == "id,name")
         #expect(Meta.Threads.Fields<Field>("id,name") == [.id, .name])

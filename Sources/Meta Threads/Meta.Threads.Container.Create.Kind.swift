@@ -1,7 +1,7 @@
 public import Form
 
 extension Meta.Threads.Container.Create {
-    @frozen public enum Kind: String, Hashable, Sendable, CaseIterable {
+    @frozen public enum Kind: String, Hashable, CaseIterable {
         case text = "TEXT"
         case video = "VIDEO"
     }

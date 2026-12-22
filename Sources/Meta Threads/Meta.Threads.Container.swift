@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Meta.Threads {
     @Coded(nulls: .omitted)
-    @frozen public struct Container: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Container: JSON.Coded, Hashable {
         public var id: ID
         public var status: String?
         @Named("error_message")

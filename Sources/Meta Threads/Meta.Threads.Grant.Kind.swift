@@ -1,7 +1,7 @@
 public import Form
 
 extension Meta.Threads.Grant {
-    @frozen public enum Kind: String, Hashable, Sendable, CaseIterable {
+    @frozen public enum Kind: String, Hashable, CaseIterable {
         case code = "authorization_code"
         case exchange = "th_exchange_token"
         case refresh = "th_refresh_token"

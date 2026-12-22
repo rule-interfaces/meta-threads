@@ -3,7 +3,7 @@ public import JSON_Macros
 
 extension Meta.Threads {
     @Coded(nulls: .omitted)
-    @frozen public struct Profile: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Profile: JSON.Coded, Hashable {
         public var id: ID
         public var username: String?
 
