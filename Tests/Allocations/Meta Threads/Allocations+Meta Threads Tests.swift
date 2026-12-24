@@ -20,7 +20,7 @@
                 response: "a",
                 state: "a"
             )
-            Self.record("Meta.Threads.Consent.address", expected: 22) { Benchmark.consume(try? consent.address) }
+            Self.record("Meta.Threads.Consent.address", expected: 22) { do { Benchmark.consume(try consent.address) } catch {} }
         }
 
         // CEILING: An answer holds its body and headers, written through the text the JSON coder fills.
@@ -28,7 +28,7 @@
         func `Meta.Threads.Failure.Refusal by hand`() {
             var response: HTTP.Router.Response = IETF.RFC.`9110`.Message.Response<[Byte]>.blank
             Self.record("Meta.Threads.Failure.Refusal.serialize(_:into:)", expected: 5) {
-                Benchmark.consume(try? Meta.Threads.Failure.Refusal().serialize(.missing, into: &response))
+                do { Benchmark.consume(try Meta.Threads.Failure.Refusal().serialize(.missing, into: &response)) } catch {}
             }
         }
 
