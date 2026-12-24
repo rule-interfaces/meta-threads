@@ -51,6 +51,7 @@ extension Meta.Threads.Failure.Refusal: Coding {
             throw .unprintable
         }
         var text: [UInt8] = []
+        text.reserveCapacity(128 + (error.message?.utf8.count ?? 0))
         do throws(JSON.Error) {
             try Meta.Threads.Error.Envelope.coder.serialize(.init(error: error), into: &text)
         } catch {
