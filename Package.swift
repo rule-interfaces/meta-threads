@@ -97,6 +97,7 @@ let package = Package(
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 6750", package: "ietf-rfc-6750"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "Coder", package: "coder"),
             ]
         ),
     ],
