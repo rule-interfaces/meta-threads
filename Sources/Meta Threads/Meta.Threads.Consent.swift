@@ -1,9 +1,11 @@
 import Coder_Macros
 public import Form
 public import Form_Macros
+import Product_Macro
 
 extension Meta.Threads {
     @Form
+    @Memberwise
     @frozen public struct Consent: Form.Coded, Hashable {
         @Named("client_id")
         public var client: String
@@ -13,14 +15,6 @@ extension Meta.Threads {
         @Named("response_type")
         public var response: String
         public var state: String
-
-        public init(client: String, redirect: IETF.RFC.`3986`.URI, scope: String, response: String, state: String) {
-            self.client = client
-            self.redirect = redirect
-            self.scope = scope
-            self.response = response
-            self.state = state
-        }
     }
 }
 

@@ -1,37 +1,23 @@
 import Coder_Macros
 public import Form
 public import Form_Macros
+import Product_Macro
 
 extension Meta.Threads {
     @Form
+    @Memberwise
     @frozen public struct Grant: Form.Coded, Hashable {
         @Named("client_id")
-        public var client: String?
+        public var client: String? = nil
         @Named("client_secret")
-        public var secret: String?
+        public var secret: String? = nil
         public var code: String?
         @Named("grant_type")
         public var kind: Kind
         @Named("redirect_uri")
-        public var redirect: IETF.RFC.`3986`.URI?
+        public var redirect: IETF.RFC.`3986`.URI? = nil
         @Named("access_token")
-        public var token: String?
-
-        public init(
-            client: String? = nil,
-            secret: String? = nil,
-            code: String? = nil,
-            kind: Kind,
-            redirect: IETF.RFC.`3986`.URI? = nil,
-            token: String? = nil
-        ) {
-            self.client = client
-            self.secret = secret
-            self.code = code
-            self.kind = kind
-            self.redirect = redirect
-            self.token = token
-        }
+        public var token: String? = nil
     }
 }
 
