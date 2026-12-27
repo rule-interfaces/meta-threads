@@ -1,5 +1,5 @@
 extension Meta {
-    @frozen public enum Threads {}
+    public enum Threads {}
 }
 
 extension Meta.Threads {

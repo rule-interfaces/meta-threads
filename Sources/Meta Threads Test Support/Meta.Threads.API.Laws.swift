@@ -1,7 +1,6 @@
 public import Meta_Threads
 
 extension Meta.Threads.API {
-    @frozen
     public enum Laws {}
 }
 
