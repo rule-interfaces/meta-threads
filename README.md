@@ -1,17 +1,43 @@
 # meta-threads
 
+An unofficial interface for the Meta API. Not affiliated with or endorsed by Meta.
+
 A client for Meta's Threads API, composed on the rule.codes stack.
 
 Class: composition.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
 - `.package(url: "https://github.com/rule-interfaces/meta-threads", branch: "main")`
 - `.product(name: "Meta Threads", package: "meta-threads")`
-- `.product(name: "Meta Threads HTTP Client", package: "meta-threads")`
+- `.product(name: "Meta Threads HTTP Client", package: "meta-threads")`, which needs `traits: ["HTTPClient"]` on the `.package` line
 - `.product(name: "Meta Threads Test Support", package: "meta-threads")`
+
+Module `Async` here has the same name as the one of vapor/core; to use both, write:
+
+`.product(name: "Async", package: "core", moduleAliases: ["Async": "VaporAsync"])`
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `HTTP` here has the same name as the one of Zewo/zewo, and no alias is known to build both into one app.
+
+Module `Path` here has the same name as the one of mxcl/path.swift; to use both, write:
+
+`.product(name: "Path", package: "path.swift", moduleAliases: ["Path": "MXPath"])`
+
+Module `Path` here has the same name as the one of mxcl/swift-sh, and no alias is known to build both into one app.
+
+Module `Storage` here has the same name as the one of supabase/supabase-swift; to use both, write:
+
+`.product(name: "Storage", package: "supabase-swift", moduleAliases: ["Storage": "SupabaseStorage"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
@@ -84,23 +110,23 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ### `Meta.Threads.Containers`
 
-- `create(profile:_:access:)`: `POST /`
-- `retrieve(id:fields:access:)`: `GET /`
-- `publish(profile:_:access:)`: `POST /`
+- `create(profile:_:access:)`: `POST`, route not read
+- `retrieve(id:fields:access:)`: `GET`, route not read
+- `publish(profile:_:access:)`: `POST`, route not read
 
 ### `Meta.Threads.Posts`
 
-- `retrieve(id:fields:access:)`: `GET /`
+- `retrieve(id:fields:access:)`: `GET`, route not read
 
 ### `Meta.Threads.Profiles`
 
-- `me(fields:access:)`: `GET /`
+- `me(fields:access:)`: `GET`, route not read
 
 ### `Meta.Threads.Tokens`
 
-- `token(_:)`: `POST /`
-- `exchange(_:)`: `GET /`
-- `refresh(_:)`: `GET /`
+- `token(_:)`: `POST /oauth/access_token`
+- `exchange(_:)`: `GET /access_token`
+- `refresh(_:)`: `GET /refresh_access_token`
 
 ## Laws
 
