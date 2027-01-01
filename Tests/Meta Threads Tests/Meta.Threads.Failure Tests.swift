@@ -5,6 +5,7 @@ import HTTP_Router
 import HTTP_Router_Interface
 import IETF_RFC_9110
 import Meta_Threads
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 extension Meta.Threads.Failure {
@@ -68,7 +69,7 @@ extension Meta.Threads.Failure.Test.Unit {
         #expect("\(Meta.Threads.Error.Code(190))" == "190")
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a read that finds nothing gives nil and every other failure stays`() async throws {
         #expect(try await Meta.Threads.Failure.found { () throws(Meta.Threads.Failure) in "post" } == "post")
         #expect(try await Meta.Threads.Failure.found { () throws(Meta.Threads.Failure) -> String in throw .missing } == nil)

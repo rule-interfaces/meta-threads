@@ -6,6 +6,7 @@ import IETF_RFC_9110
 import Interface
 import Meta_Threads
 import Meta_Threads_Test_Support
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 extension Meta.Threads.API {
@@ -95,7 +96,7 @@ extension Meta.Threads.API.Test.Unit {
 }
 
 extension Meta.Threads.API.Test.Integration {
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `the root built over the served fake answers each call as the implementation does`() async throws {
         let threads = Meta.Threads.API(sending: Meta.Threads.API.served(.holding(profile: .invented(1), posts: [.invented(1)])))
         let token = try bearer("t")
@@ -116,7 +117,7 @@ extension Meta.Threads.API.Test.Integration {
         }
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a call sent through the answer equals the implementation called directly`() async throws {
         let threads = Meta.Threads.API.holding(profile: .invented(1), posts: [.invented(1)])
         let posts = Interface.Path<Meta.Threads.API, Meta.Threads.API>.root.appending(Meta.Threads.API.Structure.posts.self)
